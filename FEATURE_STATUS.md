@@ -135,3 +135,10 @@ MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 The script captures the variable, records each operation and actual child-process state, and marks requested-but-unbuilt M1 regression as BLOCKED/NOT_LAUNCHED. Results are stored at `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no pending/skipped; 1 failures; 2 unsupported host/architecture; 3 no failures but blocked/skipped/capability-limited/not-applicable operations remain. The script does not install packages, use sudo or modify system configuration.
 
 `dependencies/lock.json` remains `NOT_FROZEN`. Increment 3 has not started.
+
+
+## Latest remote verification and pending regression
+
+The latest Arch run passed all four graphics build configurations, four SDK installs, eight independent consumers, headless Vulkan device/logical-device reporting, SDL surface queries, and real swapchain create/query/destroy. The only failure was the opt-in M1 triangle remaining interactive until timeout 124. Four window-manager CTests were skipped because Wayland did not expose minimize; resize and swapchain recreation passed in all configurations.
+
+The feature branch adds `--auto-close-ms 5000` for the requested M1 regression only. The ordinary triangle application remains interactive. This test-only correction awaits a fresh Arch run. **M2 Increment 2 remains NOT COMPLETE.**
