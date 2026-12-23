@@ -15,11 +15,11 @@ The bounded regression correction has not yet been tested on the target Arch mac
 
 ## Verified publication result
 
-The feature branch update completed successfully. The branch ref was fetched after the writes and points to:
+The feature branch update completed successfully. Immediately before this publication-audit note was added, the branch ref had been fetched and pointed to:
 
 `697f247330d6f92107fa0852a2a00485a4d82902`
 
-GitHub compare confirms the branch is **11 commits ahead, 0 behind** `main`, with merge base `5a756dfd73b3e95c56f7e485ebbaa614235782d7`. The branch is published at:
+At that point GitHub compare confirmed the branch was **11 commits ahead, 0 behind** `main`, with merge base `5a756dfd73b3e95c56f7e485ebbaa614235782d7`. The audit note itself is a subsequent documentation-only branch update. The branch is published at:
 
 https://github.com/heloxa/game-engine-developement/tree/agent/m2-increment-02-fixes
 
