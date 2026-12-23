@@ -92,7 +92,7 @@ To request the interactive M1 triangle regression in that same run:
 MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-The updated script records the flag in `environment.txt`. If the binary is not built, the operation is BLOCKED and explicitly NOT_LAUNCHED. If it is built and a display is configured, it launches the application with a 600-second timeout; close the triangle window normally to complete the regression operation.
+The updated script records the flag in `environment.txt`. If the binary is not built, the operation is BLOCKED and explicitly NOT_LAUNCHED. If it is built and a display is configured, the opt-in verifier launches `mengine_triangle --gpu integrated --auto-close-ms 5000` under a 30-second outer timeout. The default application remains interactive.
 
 Evidence is written to `artifacts/m2/archlinux/<UTC-run-id>/`. The verifier uses fresh GCC/Clang Debug/Release graphics build directories, CTest XML, SDK installs/consumers, headless/surface report runs and per-operation result records. It does not use sudo, install packages or modify system configuration. Exit codes: 0 all operations pass with no pending/skipped; 1 one or more failures; 2 unsupported host/architecture; 3 no failures but one or more blocked/skipped/capability-limited/not-applicable operations remain.
 
@@ -106,3 +106,12 @@ Evidence is written to `artifacts/m2/archlinux/<UTC-run-id>/`. The verifier uses
 - No Git commit, branch, remote, push or GitHub operation was performed.
 
 **Increment 2 is NOT COMPLETE.** The source fix is applied and CPU/development checks pass, but the fixed graphics builds, logical-device creation, headless JSON, SDL surface, real swapchain create/query/destroy, validation/cleanup and M1 regression must produce fresh successful Arch evidence before Increment 2 acceptance.
+
+
+## Latest Arch verification and bounded M1 regression correction
+
+The latest remote Arch run `20261223T032605Z-14899` reports 62 PASS, 1 FAIL and four CTest skips. GCC Debug/Release and Clang Debug/Release graphics builds passed; four static/shared SDK installs and eight downstream consumers passed. Headless capability reporting created a Vulkan 1.1 logical device; SDL surface reporting created/query/destroyed a real swapchain. Both GPU reports recorded zero validation warnings/errors.
+
+The sole failed operation was the opt-in M1 triangle command, which used a 600-second interactive timeout and returned 124 despite logging Intel device selection, swapchain recreation through generation 9 and EngineHost shutdown. The four window-manager CTest skips are Wayland minimize/restore limitations; resize and swapchain recreation passed in all configurations.
+
+The feature branch adds a test-only `--auto-close-ms 100..600000` option, leaving normal interactive operation unchanged. When requested, the Arch verifier uses 5000 ms and a 30-second timeout; PASS requires normal child exit 0. The correction awaits a fresh Arch run. Increment 2 remains NOT COMPLETE; no Increment 3 implementation has started.
