@@ -1,0 +1,1 @@
+graphics_configure_exit=1

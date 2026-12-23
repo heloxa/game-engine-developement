@@ -143,7 +143,7 @@ Same root cause as F2, independently reproduced by Clang 23.1.7 Release.
 | Root cause | The interactive regression was intentionally not enabled in this run. It was not a renderer failure, but the M1 direct triangle regression was not re-executed as part of this Increment 2 run. |
 | Classification | Script / intentionally opt-in interactive test |
 | Correction | Keep the opt-in behavior to avoid an unbounded GUI wait. Make the report say SKIPPED/NOT RUN rather than imply a regression pass. User can enable it explicitly on the next run. |
-| Regression test | Run the new script with `MENGINE_RUN_M1_TRIANGLE=1` in the graphical Wayland session after successful build; close the window normally before the 600-second timeout. |
+| Regression test | For that historical interactive test, a manual close was required before the 600-second timeout. The current feature branch replaces that manual wait with the opt-in `--auto-close-ms 5000` mode and a 30-second outer timeout; see `INCREMENT_02_LATEST_ARCH_RUN_ANALYSIS.md`. |
 | Status | **Expected optional skip; actual M1 regression in this run remains pending.** |
 
 ## Script status-semantics audit

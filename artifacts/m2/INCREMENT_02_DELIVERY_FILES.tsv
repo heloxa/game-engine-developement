@@ -1,0 +1,13 @@
+status	path	note
+MODIFIED	CMakeLists.txt	Private SDL3 link for bounded triangle example
+MODIFIED	examples/triangle/main.cpp	Opt-in bounded SDL quit event; normal run unchanged
+MODIFIED	scripts/archlinux_m2_increment02_verify.sh	5-second M1 regression smoke, 30-second timeout
+MODIFIED	README.md	Latest Arch evidence and bounded regression instructions
+MODIFIED	FEATURE_STATUS.md	Latest Arch state and pending retest
+MODIFIED	docs/m2/M2_IMPLEMENTATION_STATUS.md	Increment 2 status and feature branch identity
+MODIFIED	docs/m2/M2_FILE_CHANGE_REPORT.md	Current source/evidence delta
+ADDED	docs/m2/increments/INCREMENT_02_LATEST_ARCH_RUN_ANALYSIS.md	Latest remote run analysis
+ADDED	docs/m2/increments/INCREMENT_02_LATEST_ARCH_EVIDENCE_INVENTORY.md	Remote evidence inventory
+ADDED	docs/m2/REMOTE_REPOSITORY_AUDIT.md	Branch publication provenance
+ADDED	artifacts/m2/debian/latest-increment02-regression-review/	Fresh Debian-only verification evidence
+ADDED	artifacts/m2/remote-arch-reference/20261223T032605Z-14899/	Remote raw-evidence pointer and clearly labelled summary

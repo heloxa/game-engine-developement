@@ -126,7 +126,7 @@ chmod +x scripts/archlinux_m2_increment02_verify.sh
 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-To request the interactive M1 triangle regression:
+To request the bounded M1 direct-renderer regression:
 
 ```bash
 MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
@@ -135,3 +135,10 @@ MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 The script captures the variable, records each operation and actual child-process state, and marks requested-but-unbuilt M1 regression as BLOCKED/NOT_LAUNCHED. Results are stored at `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no pending/skipped; 1 failures; 2 unsupported host/architecture; 3 no failures but blocked/skipped/capability-limited/not-applicable operations remain. The script does not install packages, use sudo or modify system configuration.
 
 `dependencies/lock.json` remains `NOT_FROZEN`. Increment 3 has not started.
+
+
+## Latest Arch Increment 2 run — 2026-12-23
+
+Run `20261223T032605Z-14899` on Arch Linux. Four GCC/Clang Debug/Release graphics builds, static/shared SDK installs, eight consumers, headless Vulkan device report, SDL surface report and real swapchain create/query/destroy passed. The only failure was the opt-in M1 triangle waiting for manual close and timing out (124). Four window-manager CTests were skipped because Wayland did not expose minimize; resize and swapchain recreation passed.
+
+The feature branch `agent/m2-increment-02-fixes` adds an opt-in five-second auto-close smoke for the M1 triangle, with a 30-second safety timeout. The normal app remains interactive. This source correction needs another Arch run. M2 Increment 2 is not complete.

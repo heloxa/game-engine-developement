@@ -1,0 +1,59 @@
+{
+  "evidence_kind": "remote_arch_run_summary_not_raw_hardware_data",
+  "repository": "heloxa/game-engine-developement",
+  "base_branch": "main",
+  "base_commit": "5a756dfd73b3e95c56f7e485ebbaa614235782d7",
+  "run_id": "20261223T032605Z-14899",
+  "environment": {
+    "os": "Arch Linux x86_64",
+    "gcc": "16.2.1",
+    "clang": "23.1.7",
+    "cmake": "4.5.2",
+    "ninja": "1.13.2",
+    "sdl3": "3.4.22",
+    "vulkan_loader_headers": "1.4.370",
+    "gpu": "Intel UHD Graphics (TGL GT2)",
+    "vendor_id": "0x8086",
+    "device_id": "0x9a78",
+    "driver": "Intel Mesa Vulkan 26.3.1",
+    "session": "Wayland"
+  },
+  "operations": 67,
+  "pass": 62,
+  "fail": 1,
+  "blocked": 0,
+  "pending": 0,
+  "skipped": 4,
+  "failed_operation": {
+    "name": "m1-direct-triangle",
+    "command": "timeout 600s <run>/build/gcc-debug/mengine_triangle --gpu integrated",
+    "exit_code": 124,
+    "classification": "interactive regression timeout",
+    "observed": [
+      "Intel integrated device selected",
+      "initial swapchain created",
+      "swapchain generations 2 through 9 recreated",
+      "EngineHost shutdown log emitted",
+      "process did not exit before the outer timeout"
+    ]
+  },
+  "skipped_test": {
+    "name": "mengine.graphics-window-manager",
+    "count": 4,
+    "per_configuration": "13 passed, 1 skipped",
+    "resize": "passed",
+    "swapchain_recreation": "passed",
+    "minimize": "CAPABILITY_LIMITED under Wayland",
+    "restore": "PENDING because minimize was not observed"
+  },
+  "other_required_operations": {
+    "graphics_builds": "4/4 passed",
+    "sdk_installs": "4/4 passed",
+    "independent_consumers": "8/8 passed",
+    "headless_gpu_report": "passed; logical device created; schema validation passed",
+    "surface_gpu_report": "passed; SDL surface queried; real swapchain created/queried/destroyed",
+    "validation_warnings_errors": "0 in both GPU report logs"
+  },
+  "raw_evidence_path": "artifacts/m2/archlinux/20261223T032605Z-14899/",
+  "note": "This JSON is a transcribed summary from remote REPORT.md/REPORT.json/logs, not raw local hardware evidence."
+}

@@ -153,7 +153,8 @@ endif()
 
 if(MENGINE_BUILD_GRAPHICS)
     add_executable(mengine_triangle examples/triangle/main.cpp)
-    target_link_libraries(mengine_triangle PRIVATE mengine_static)
+    # SDL3 is a private example dependency for the opt-in bounded regression mode.
+    target_link_libraries(mengine_triangle PRIVATE mengine_static SDL3::SDL3)
     target_compile_definitions(mengine_triangle PRIVATE
         MENGINE_TRIANGLE_VERTEX_SPV="${MENGINE_VERTEX_SPV}"
         MENGINE_TRIANGLE_FRAGMENT_SPV="${MENGINE_FRAGMENT_SPV}"

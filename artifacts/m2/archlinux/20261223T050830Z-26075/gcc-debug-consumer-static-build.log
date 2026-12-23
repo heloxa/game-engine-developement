@@ -1,0 +1,9 @@
+$ cmake --build /home/peel/Documents/MEngine/artifacts/m2/archlinux/20261223T050830Z-26075/consumers/gcc-debug-static --verbose -j2
+Change Dir: '/home/peel/Documents/MEngine/artifacts/m2/archlinux/20261223T050830Z-26075/consumers/gcc-debug-static'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/bin/g++  -isystem /home/peel/Documents/MEngine/artifacts/m2/archlinux/20261223T050830Z-26075/stage/gcc-debug/include -g -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /home/peel/Documents/MEngine/examples/consumer-static/main.cpp
+[2/2] : && /usr/bin/g++ -g -Wl,--dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /home/peel/Documents/MEngine/artifacts/m2/archlinux/20261223T050830Z-26075/stage/gcc-debug/lib/libmengine_static.a  /usr/lib/libSDL3.so.0.4.22  /usr/lib/libvulkan.so && :
+
+
+EXIT_CODE=0

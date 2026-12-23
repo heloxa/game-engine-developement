@@ -1,0 +1,9 @@
+OS=Debian GNU/Linux 13 (trixie), x86_64
+GCC=14.2.0 (Debian 14.2.0-19)
+Clang=17.0.0 (Swift LLVM distribution)
+CMake=3.31.6
+Ninja=1.12.1
+SDL3 development package: unavailable (no sdl3 pkg-config metadata or SDL3Config.cmake)
+Vulkan development headers: unavailable (/usr/include/vulkan/vulkan.h absent)
+vulkaninfo: unavailable in PATH
+/dev/dri: absent

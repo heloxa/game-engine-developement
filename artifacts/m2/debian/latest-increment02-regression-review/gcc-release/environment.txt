@@ -1,0 +1,7 @@
+OS=Debian GNU/Linux 13 (trixie)
+CC=/usr/bin/gcc
+CXX=/usr/bin/g++
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+cmake version 3.31.6
+1.12.1

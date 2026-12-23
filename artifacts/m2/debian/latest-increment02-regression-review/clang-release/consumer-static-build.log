@@ -1,0 +1,6 @@
+Change Dir: '/mnt/data/work/M2-final/debian-verification/clang-release/consumer-static'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/local/swift/usr/bin/clang++  -isystem /mnt/data/work/M2-final/debian-verification/clang-release/stage/include -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /mnt/data/work/M2-final/MEngine/examples/consumer-static/main.cpp
+[2/2] : && /usr/local/swift/usr/bin/clang++ -O3 -DNDEBUG -Xlinker --dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /mnt/data/work/M2-final/debian-verification/clang-release/stage/lib/libmengine_static.a && :
+

@@ -1,0 +1,3 @@
+GCC 14.2 C++20 std::jthread / condition_variable_any stop-token compile and run: PASS
+Clang 17 C++20 std::jthread / condition_variable_any stop-token compile and run: PASS
+Probe is an isolated standard-library API check, not a compilation or execution of mengine_triangle.

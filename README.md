@@ -153,7 +153,7 @@ chmod +x scripts/archlinux_m2_increment02_verify.sh
 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-To request the interactive M1 direct-renderer regression:
+To request the bounded M1 direct-renderer regression:
 
 ```bash
 MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
@@ -162,3 +162,10 @@ MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 The script writes the opt-in value to `environment.txt`, uses fresh GCC/Clang Debug/Release graphics build directories, records operation commands/statuses/exit codes/logs, and creates a final JSON/Markdown report even when prerequisites fail. A requested M1 regression with no built executable is BLOCKED/NOT_LAUNCHED, not skipped. Evidence is written to `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no pending/skipped operations; 1 one or more failures; 2 unsupported host/architecture; 3 no failures but blocked/skipped/capability-limited/not-applicable operations remain. No sudo or system changes are used.
 
 Increment 2 is **NOT COMPLETE** until a new Arch run verifies all four graphics builds, SDK consumers, actual Vulkan device/logical-device creation, queue topology, headless report, SDL surface, swapchain create/query/destroy, validation/cleanup and the requested M1 regression. The smoke swapchain does not acquire images or present frames; the M1 direct renderer remains the established frame-rendering path. `dependencies/lock.json` remains `NOT_FROZEN`. Increment 3 has not started.
+
+
+## Latest Arch Increment 2 evidence (remote main, 2026-12-23)
+
+The latest run inspected is `artifacts/m2/archlinux/20261223T032605Z-14899/` from main commit `5a756dfd73b3e95c56f7e485ebbaa614235782d7`. It reports 62 PASS, 1 FAIL and four Wayland-dependent window-manager skips. All four GCC/Clang graphics configurations, static/shared SDK installs, eight consumers, headless and SDL-backed GPU reports, and actual swapchain create/query/destroy passed. Both GPU-report logs recorded zero validation warnings/errors. The sole failure was the requested M1 interactive triangle timing out with 124 after successful Intel selection and swapchain recreation through generation 9.
+
+The feature branch `agent/m2-increment-02-fixes` adds a test-only `--auto-close-ms` mode and updates the verifier to use five seconds with a 30-second safety timeout. The default triangle remains interactive. The correction is published but requires a new Arch run. Increment 2 remains NOT COMPLETE.

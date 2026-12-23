@@ -1,0 +1,15 @@
+mengine.core-input-lifecycle 1 0.00187259
+mengine.gpu-selection-policy 1 0.00160687
+mengine.device-request-evaluation 1 0.001656
+mengine.queue-family-selection 1 0.00140984
+mengine.vulkan-capability-report-serializer 1 0.00132717
+mengine.vulkan-capability-report-json-valid 1 0.0417166
+mengine.rhi-portable-contracts 1 0.00248167
+mengine.rhi-public-header-native-boundary 1 0.0124541
+mengine.c-abi-static 1 0.00238903
+mengine.c-abi-shared 1 0.00242321
+mengine.graphics-runtime-core 1 0.19491
+mengine.graphics-window-manager 0 0
+mengine.vulkan-gpu-report-headless 1 0.0433477
+mengine.vulkan-gpu-report-sdl-surface 1 0.0564463
+---

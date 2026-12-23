@@ -2,16 +2,16 @@
 
 **Overall:** `IN_PROGRESS — M1 ACCEPTED / M2 NOT ACCEPTED`  
 **Increment 1:** `COMPLETE — CPU TESTED (DEBIAN)`  
-**Increment 2:** `SOURCE CORRECTION APPLIED — ARCH GRAPHICS RE-VERIFICATION REQUIRED`  
+**Increment 2:** `LATEST ARCH CORE VERIFIED — BOUNDED M1 REGRESSION CORRECTION PENDING ARCH RE-VERIFICATION`  
 **Development environment:** Debian GNU/Linux 13 x86-64.  
-**Target environment:** User-managed Arch Linux x86-64; no remote access from this workspace.
+**Target environment:** User-managed Arch Linux x86-64; no shell, display or GPU access from this Debian workspace.
 
 ## Increment status
 
 | Increment | Work package | Status | Evidence boundary |
 |---:|---|---|---|
 | 1 | Portable RHI contracts, backend identities and capabilities | `COMPLETE — CPU TESTED (DEBIAN)` | Fresh GCC/Clang Debug/Release core-only builds; 10/10 CTests per configuration (40/40); eight installed static/shared consumers pass. |
-| 2 | Vulkan 1.1 backend adapter and runtime capability report | `SOURCE IMPLEMENTED — ARCH GRAPHICS RE-VERIFICATION REQUIRED` | Latest supplied Arch runs `20261222T123640Z-45602` and `20261222T123802Z-46330`: each reports 16 PASS, 4 FAIL, 18 PENDING and 1 SKIPPED. All four builds failed on one source namespace error in the GPU-report example. That source is corrected in this package; it has not yet been graphics-rebuilt on Arch. |
+| 2 | Vulkan 1.1 backend adapter and runtime capability report | `LATEST ARCH GRAPHICS VERIFIED EXCEPT M1 REGRESSION EXIT — CORRECTION PENDING RE-TEST` | Latest remote Arch run `20261223T032605Z-14899`: all four graphics builds, four installs, eight consumers, headless/surface GPU reports and real swapchain smoke passed. The only failure was the interactive M1 triangle timeout (124); four per-config window-manager CTests skipped Wayland minimize/restore. A bounded auto-close correction is published on the feature branch and awaits target verification. |
 | 3 | Resource identity registry and CPU/GPU ownership bookkeeping | `PENDING` | Resource identity value types exist from Increment 1; registry/ownership behavior is not implemented. |
 | 4 | Vulkan buffers, textures, views, samplers and allocation | `PENDING` | No full Vulkan resource implementation. |
 | 5 | Command context, queue/executor, frame contexts and completion | `PENDING` | No command submission/completion implementation. |
@@ -86,13 +86,13 @@ chmod +x scripts/archlinux_m2_increment02_verify.sh
 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-To request the interactive M1 triangle regression in that same run:
+To request the bounded M1 direct-renderer regression in that same run:
 
 ```bash
 MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-The updated script records the flag in `environment.txt`. If the binary is not built, the operation is BLOCKED and explicitly NOT_LAUNCHED. If it is built and a display is configured, it launches the application with a 600-second timeout; close the triangle window normally to complete the regression operation.
+The updated script records the flag in `environment.txt`. If the binary is not built, the operation is BLOCKED and explicitly NOT_LAUNCHED. If it is built and a display is configured, it launches `mengine_triangle --gpu integrated --auto-close-ms 5000` under a 30-second outer timeout. The ordinary triangle application remains interactive.
 
 Evidence is written to `artifacts/m2/archlinux/<UTC-run-id>/`. The verifier uses fresh GCC/Clang Debug/Release graphics build directories, CTest XML, SDK installs/consumers, headless/surface report runs and per-operation result records. It does not use sudo, install packages or modify system configuration. Exit codes: 0 all operations pass with no pending/skipped; 1 one or more failures; 2 unsupported host/architecture; 3 no failures but one or more blocked/skipped/capability-limited/not-applicable operations remain.
 
@@ -103,6 +103,11 @@ Evidence is written to `artifacts/m2/archlinux/<UTC-run-id>/`. The verifier uses
 - The 53 original Phase 0.1 planning files remain unchanged and their manifest verifies.
 - `dependencies/lock.json` remains byte-for-byte unchanged and `NOT_FROZEN`.
 - No Increment 3 source is included.
-- No Git commit, branch, remote, push or GitHub operation was performed.
+- The remote correction is published separately on `agent/m2-increment-02-fixes`; it is not merged into `main`. See `docs/m2/REMOTE_REPOSITORY_AUDIT.md`.
 
-**Increment 2 is NOT COMPLETE.** The source fix is applied and CPU/development checks pass, but the fixed graphics builds, logical-device creation, headless JSON, SDL surface, real swapchain create/query/destroy, validation/cleanup and M1 regression must produce fresh successful Arch evidence before Increment 2 acceptance.
+**Increment 2 is NOT COMPLETE.** The latest Arch run verifies the four graphics builds, installs/consumers, logical device, headless JSON, SDL surface, swapchain create/query/destroy and validation. The only failed operation was the M1 interactive triangle timeout. The new bounded auto-close mode requires fresh Arch verification before acceptance.
+
+
+## Latest remote run and feature-branch delivery
+
+The current remote `main` inspected was `5a756dfd73b3e95c56f7e485ebbaa614235782d7`; the latest Arch evidence directory is `artifacts/m2/archlinux/20261223T032605Z-14899/`. The separately published feature branch is `agent/m2-increment-02-fixes`, verified head `a1f1357340674ef7d9f00a590203416357a4e62b`. Its changes include opt-in `--auto-close-ms` for the M1 direct triangle and a 30-second verifier timeout. This correction has not yet been run on Arch.
