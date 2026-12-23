@@ -70,3 +70,12 @@ The original Phase 0.1 planning files, Increment 1 portable RHI public headers, 
 Compared file-by-file against the immediately preceding `MEngine-M2-Development.zip` (SHA-256 `8e886a19ddfd50897234e3c30496895753297dc4c53246473211ba3d6d0d7f49`): **9 modified, 132 added, 0 removed**. The complete path-level delta is in `artifacts/m2/INCREMENT_02_FILE_DELTA.txt`.
 
 The only production C++ source modification relative to that archive is `examples/gpu_report/main.cpp`, which now qualifies `Sdl3Window` as `mengine::platform::Sdl3Window`. The only production verification-script modification is `scripts/archlinux_m2_increment02_verify.sh`; it captures the M1 opt-in, classifies a requested-but-unbuilt executable as BLOCKED/NOT_LAUNCHED, preserves numeric child exit codes only for launched processes, separates skipped/pending/capability-limited counts, and emits schema-v3 operation records. Remaining changes are source/test documentation and retained evidence, including both supplied Arch runs and the final Debian verification. Its final status accounting also treats an optional validator outside Increment 2 as NOT_APPLICABLE (visible but not pending), a missing required `vulkaninfo` diagnostic as BLOCKED/NOT_LAUNCHED, and absent validation-layer/DRM capabilities as CAPABILITY_LIMITED only when the corresponding host evidence records their absence.
+
+
+## Latest Arch regression-harness correction
+
+- `examples/triangle/main.cpp`: opt-in `--auto-close-ms 100..600000`; a stop-token-aware helper queues `SDL_EVENT_QUIT` after the bounded interval. Default operation remains interactive.
+- `CMakeLists.txt`: `SDL3::SDL3` linked privately to the triangle executable because its test mode uses SDL3's event queue; no public common RHI header changes.
+- `scripts/archlinux_m2_increment02_verify.sh`: requested M1 regression uses 5000 ms auto-close with a 30-second timeout; only child exit 0 is PASS.
+- README, feature status and implementation status reconciled to remote run `20261223T032605Z-14899`.
+- No accepted M1 renderer implementation, Increment 1 common RHI contract, original Phase 0.1 file, dependency lock or Increment 3 source was modified.
