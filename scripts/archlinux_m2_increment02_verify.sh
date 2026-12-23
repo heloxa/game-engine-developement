@@ -450,9 +450,13 @@ case "$M1_GATE_STATUS" in
         record_not_launched CAPABILITY_LIMITED m1-direct-triangle "M1 direct-renderer regression was requested and built, but no display/video backend is configured" "m1-direct-triangle-not-launched.log"
         ;;
     RUN)
-        if run_logged "$OUT/m1-direct-triangle-interactive.log" timeout 600s "$TRIANGLE" --gpu integrated; then
-            record PASS m1-direct-triangle "Interactive M1 direct triangle was closed normally"
-        else rc=$?; record FAIL m1-direct-triangle "Interactive M1 triangle exited/timed out with code $rc"; fi
+        # Run the accepted direct M1 renderer through its normal EngineHost and
+        # presentation loop, then request SDL_EVENT_QUIT from the opt-in bounded
+        # test mode. This avoids a 600-second human-interaction timeout while
+        # still exercising real device selection, swapchain frames and teardown.
+        if run_logged "$OUT/m1-direct-triangle-smoke.log" timeout 30s "$TRIANGLE" --gpu integrated --auto-close-ms 5000; then
+            record PASS m1-direct-triangle "M1 direct Vulkan renderer ran for 5 seconds, processed its queued SDL_QUIT event, and exited normally"
+        else rc=$?; record FAIL m1-direct-triangle "M1 direct Vulkan smoke failed/timed out with exit $rc; see m1-direct-triangle-smoke.log"; fi
         ;;
 esac
 
