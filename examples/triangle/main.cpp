@@ -9,6 +9,7 @@
 #include <iostream>
 #include <mutex>
 #include <string_view>
+#include <stop_token>
 #include <thread>
 
 int main(int argc, char** argv) {
