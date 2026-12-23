@@ -162,3 +162,18 @@ MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 The script writes the opt-in value to `environment.txt`, uses fresh GCC/Clang Debug/Release graphics build directories, records operation commands/statuses/exit codes/logs, and creates a final JSON/Markdown report even when prerequisites fail. A requested M1 regression with no built executable is BLOCKED/NOT_LAUNCHED, not skipped. Evidence is written to `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no pending/skipped operations; 1 one or more failures; 2 unsupported host/architecture; 3 no failures but blocked/skipped/capability-limited/not-applicable operations remain. No sudo or system changes are used.
 
 Increment 2 is **NOT COMPLETE** until a new Arch run verifies all four graphics builds, SDK consumers, actual Vulkan device/logical-device creation, queue topology, headless report, SDL surface, swapchain create/query/destroy, validation/cleanup and the requested M1 regression. The smoke swapchain does not acquire images or present frames; the M1 direct renderer remains the established frame-rendering path. `dependencies/lock.json` remains `NOT_FROZEN`. Increment 3 has not started.
+
+
+## Latest Arch Increment 2 evidence and bounded M1 regression
+
+The latest Arch run inspected from the authoritative development repository is `artifacts/m2/archlinux/20261223T032605Z-14899/` on `main` commit `5a756dfd73b3e95c56f7e485ebbaa614235782d7`. It records 62 PASS, 1 FAIL and four Wayland-dependent CTest skips. All four GCC/Clang Debug/Release graphics builds, static/shared installs, eight independent consumers, headless and surface-backed GPU reports, and the real swapchain create/query/destroy smoke passed. Both GPU-report modes logged zero Vulkan validation warnings/errors.
+
+The only failed operation was the requested interactive M1 triangle process, which ran under `timeout 600s` and returned 124 after successfully selecting the Intel device, initializing and recreating swapchains through generation 9, and logging EngineHost shutdown. The test harness had no deterministic close event. In each compiler configuration the window-manager test observed resize and swapchain recreation, but Wayland did not expose a minimized flag/zero drawable; minimize was `CAPABILITY_LIMITED`, restore `PENDING`, and CTest skipped that compositor-dependent test.
+
+The feature branch `agent/m2-increment-02-fixes` adds an opt-in `--auto-close-ms 100..600000` mode to `mengine_triangle`. Normal launches remain interactive. The verifier requests a five-second smoke and applies a 30-second outer timeout only when `MENGINE_RUN_M1_TRIANGLE=1`:
+
+```bash
+MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
+```
+
+A PASS requires the executable to queue the normal SDL quit event and exit with code 0. This change has not yet been graphics-compiled or run on Arch. Increment 2 remains NOT COMPLETE pending that next target run.
