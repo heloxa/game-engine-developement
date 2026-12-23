@@ -89,9 +89,9 @@ int main(int argc, char** argv) {
             quit_event.type = SDL_EVENT_QUIT;
             if (!SDL_PushEvent(&quit_event)) {
                 auto_close_failed.store(true, std::memory_order_release);
-                std::cerr << "[mengine-triangle-test] Failed to queue SDL_EVENT_QUIT: " << SDL_GetError() << '\\n';
+                std::cerr << "[mengine-triangle-test] Failed to queue SDL_EVENT_QUIT: " << SDL_GetError() << '\n';
             } else {
-                std::cerr << "[mengine-triangle-test] SDL_EVENT_QUIT queued\\n";
+                std::cerr << "[mengine-triangle-test] SDL_EVENT_QUIT queued\n";
             }
         });
     }
@@ -104,7 +104,7 @@ int main(int argc, char** argv) {
     }
     if (!run_result) {
         std::cerr << "MEngine render loop failed: " << run_result.error().message
-                  << " [" << run_result.error().source << "]\\n";
+                  << " [" << run_result.error().source << "]\n";
         engine.shutdown();
         return 2;
     }
